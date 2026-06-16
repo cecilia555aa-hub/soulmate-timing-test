@@ -215,20 +215,10 @@ function renderQuestion() {
     const button = document.createElement("button");
     button.className = "answer";
     button.type = "button";
-    button.innerHTML = `<strong>${label}</strong><small>${describeChoice(score)}</small>`;
+    button.innerHTML = `<strong>${label}</strong>`;
     button.addEventListener("click", () => selectAnswer(answerIndex));
     answersEl.append(button);
   });
-}
-
-function describeChoice(score) {
-  const tags = [];
-  if ((score.ready || 0) > 8) tags.push("提升准备度");
-  if ((score.chance || 0) > 8) tags.push("增加机会");
-  if ((score.open || 0) > 8) tags.push("更开放");
-  if ((score.calm || 0) > 8) tags.push("更稳定");
-  if (!tags.length) tags.push("温和修正");
-  return tags.join(" · ");
 }
 
 function selectAnswer(answerIndex) {
@@ -275,19 +265,31 @@ function showResult() {
 }
 
 function pickOutcome(total, score) {
-  if (total >= 78) {
+  if (total >= 86) {
+    return {
+      title: "也许 1 到 3 个月内就会出现",
+      copy: (style, wish, season) => `你的状态非常在线：既愿意靠近，也有能力分辨对方是否真诚。接下来最可能发生的，不是突然天降奇迹，而是在熟人介绍、活动现场或一次自然聊天里，对某个人产生“可以继续”的感觉。请把“${style}”当作识别信号，${season}的你很适合大胆一点。`
+    };
+  }
+  if (total >= 74) {
     return {
       title: "很可能在 3 到 6 个月内遇见",
       copy: (style, wish, season) => `你的关系准备度和机会感都很高，适合的人可能已经在某个半熟的圈子里。接下来请把“${style}”当作识别信号：谁能稳定地回应你，谁就值得多给一次了解机会。${season}的气质会让你更容易被温柔但明确的人吸引。`
     };
   }
-  if (total >= 62) {
+  if (total >= 60) {
     return {
       title: "大概率在 6 到 12 个月内出现",
       copy: (style, wish) => `你不是缺少缘分，而是需要更稳定地出现在新场景里。你期待的“${wish}”并不遥远，只要每个月给自己安排一点新的社交入口，关系会从轻松聊天慢慢长出确定感。`
     };
   }
-  if (total >= 46) {
+  if (total >= 48) {
+    return {
+      title: "可能在 12 到 18 个月内靠近",
+      copy: (style, wish) => `你已经有想靠近关系的愿望，只是行动和内在准备还没有完全同步。未来一年最关键的不是频繁认识很多人，而是把“${wish}”说清楚，把不合适的人温柔筛掉。等你的节奏更稳定，缘分会更容易留下来。`
+    };
+  }
+  if (total >= 36) {
     return {
       title: "可能在 1 到 2 年内靠近",
       copy: (style, wish) => `你对亲密关系有期待，但还在整理自己的节奏。现在最适合做的不是着急脱单，而是把边界、时间和标准变清楚。当你能自然表达“我想要${wish}”时，真正合适的人会更容易认出你。`
