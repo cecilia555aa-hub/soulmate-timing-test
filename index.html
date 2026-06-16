@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遇见灵魂伴侣时间测试</title>
+  <meta name="description" content="一个温柔有趣的爱情时机测试，根据你的生活节奏、关系准备度和社交状态，看看你可能在什么时候遇见重要的人。">
+  <link rel="preload" href="assets/hero.png" as="image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero" id="intro">
+      <img class="hero-art" src="assets/hero.png" alt="黄昏街口，两个人即将相遇的插画">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Relationship Timing Quiz</p>
+        <h1>你会在什么时候遇见灵魂伴侣？</h1>
+        <p class="lead">用 3 分钟整理你的恋爱状态、社交节奏和内在准备度，得到一个更像“缘分天气预报”的趣味答案。</p>
+        <button class="primary" id="startBtn" type="button">开始测试</button>
+      </div>
+    </section>
+
+    <section class="quiz-panel" id="quiz" hidden>
+      <div class="topbar">
+        <button class="ghost icon-btn" id="backBtn" type="button" aria-label="上一题">←</button>
+        <div class="progress-wrap" aria-label="测试进度">
+          <span id="stepText">1 / 14</span>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+      </div>
+
+      <article class="question-card">
+        <p class="tag" id="questionTag">基础信息</p>
+        <h2 id="questionTitle"></h2>
+        <p class="hint" id="questionHint"></p>
+        <div class="answers" id="answers"></div>
+      </article>
+    </section>
+
+    <section class="result-panel" id="result" hidden>
+      <div class="result-grid">
+        <div>
+          <p class="eyebrow">Your Timing</p>
+          <h2 id="resultTitle"></h2>
+          <p class="result-copy" id="resultCopy"></p>
+          <div class="result-actions">
+            <button class="primary" id="restartBtn" type="button">重新测试</button>
+            <button class="ghost" id="copyBtn" type="button">复制结果</button>
+          </div>
+        </div>
+        <div class="score-board">
+          <div class="meter">
+            <span>开放度</span>
+            <div><i id="barOpen"></i></div>
+          </div>
+          <div class="meter">
+            <span>准备度</span>
+            <div><i id="barReady"></i></div>
+          </div>
+          <div class="meter">
+            <span>机会感</span>
+            <div><i id="barChance"></i></div>
+          </div>
+          <div class="meter">
+            <span>稳定感</span>
+            <div><i id="barCalm"></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="notice">这是娱乐向测试，不用于判断真实命运。真正重要的是：你愿意如何生活、如何选择、如何靠近值得的人。</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
