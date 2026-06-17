@@ -132,6 +132,72 @@ const questions = [
     ]
   },
   {
+    tag: "沟通方式",
+    title: "当关系里出现误会时，你通常会怎么处理？",
+    hint: "修复能力会影响一段关系能不能从心动走向稳定。",
+    answers: [
+      ["先冷静，再找机会讲清楚", { calm: 12, clarity: 12, ready: 6 }],
+      ["会直接问清楚，但语气可能有点急", { initiative: 10, clarity: 6, calm: -3 }],
+      ["倾向忍一忍，等对方自己发现", { calm: -4, clarity: -8, initiative: -6 }],
+      ["容易陷入猜测，越想越乱", { calm: -12, clarity: -10, ready: -4 }]
+    ]
+  },
+  {
+    tag: "边界感",
+    title: "你对亲密关系里的个人空间怎么看？",
+    hint: "边界越清楚，越容易吸引到节奏匹配的人。",
+    answers: [
+      ["亲密和独立都重要，我会提前说明", { clarity: 16, calm: 8, ready: 8 }],
+      ["希望多黏一点，最好经常确认彼此", { open: 8, calm: -5, clarity: -2 }],
+      ["需要很多自由，不喜欢被安排", { clarity: 6, chance: -2, ready: -4 }],
+      ["还不太确定自己的舒适距离", { clarity: -10, ready: -6 }]
+    ]
+  },
+  {
+    tag: "现实基础",
+    title: "你现在的生活状态适合开始一段关系吗？",
+    hint: "现实稳定度不是浪漫的反面，它会影响关系能否落地。",
+    answers: [
+      ["比较稳定，有余力经营关系", { ready: 14, calm: 10, chance: 6 }],
+      ["有些忙，但愿意为重要的人调整", { ready: 8, initiative: 8, open: 6 }],
+      ["变动很多，暂时只能随缘", { chance: -8, ready: -8, calm: -3 }],
+      ["我正在处理压力，亲密关系会让我分心", { ready: -14, calm: -8 }]
+    ]
+  },
+  {
+    tag: "表达主动",
+    title: "如果你觉得一个人值得了解，你会怎样推进？",
+    hint: "主动性越稳定，相遇之后越不容易停在猜测里。",
+    answers: [
+      ["自然增加互动，给出明确但不压迫的信号", { initiative: 16, open: 10, clarity: 8 }],
+      ["会等对方多一点动作，再决定要不要回应", { calm: 6, initiative: -4 }],
+      ["我会直接提出见面或更深入聊天", { initiative: 18, chance: 12, open: 8 }],
+      ["我常常喜欢但不行动", { initiative: -12, chance: -8, open: -4 }]
+    ]
+  },
+  {
+    tag: "选择清晰",
+    title: "你判断“合适的人”时，最看重什么？",
+    hint: "这会影响结果里对你关系关键词的判断。",
+    answers: [
+      ["价值观和长期方向一致", { clarity: 14, ready: 12, wish: "未来" }],
+      ["相处舒服，情绪自然放松", { calm: 12, ready: 8, wish: "稳定" }],
+      ["强烈吸引和聊天火花", { open: 12, chance: 6, wish: "探索" }],
+      ["对方是否真正懂我、愿意回应我", { clarity: 8, open: 6, wish: "理解" }]
+    ]
+  },
+  {
+    tag: "社交入口",
+    title: "你更可能在哪里遇见有缘分的人？",
+    hint: "不同入口会改变相遇概率和推进速度。",
+    answers: [
+      ["朋友介绍或熟人圈层", { chance: 10, calm: 8, clarity: 4 }],
+      ["兴趣活动、课程或线下聚会", { chance: 14, open: 8, initiative: 6 }],
+      ["工作合作或长期项目里", { ready: 8, clarity: 8, chance: 5 }],
+      ["线上平台或社交软件", { chance: 12, initiative: 8, calm: -2 }]
+    ]
+  },
+  {
     tag: "生日区间",
     title: "你的出生季节更接近？",
     hint: "这个选项只用于给结果增加一点个性化氛围。",
@@ -237,68 +303,143 @@ function showResult() {
     sum.ready += item.ready || 0;
     sum.chance += item.chance || 0;
     sum.calm += item.calm || 0;
+    sum.clarity += item.clarity || 0;
+    sum.initiative += item.initiative || 0;
     sum.style = item.style || sum.style;
     sum.wish = item.wish || sum.wish;
     sum.season = item.season || sum.season;
     return sum;
-  }, { open: 45, ready: 45, chance: 45, calm: 45, style: "陪伴", wish: "理解", season: "某个季节" });
+  }, {
+    open: 45,
+    ready: 45,
+    chance: 45,
+    calm: 45,
+    clarity: 45,
+    initiative: 45,
+    style: "陪伴",
+    wish: "理解",
+    season: "某个季节"
+  });
 
   const normalized = {
     open: clamp(score.open, 0, 100),
     ready: clamp(score.ready, 0, 100),
     chance: clamp(score.chance, 0, 100),
-    calm: clamp(score.calm, 0, 100)
+    calm: clamp(score.calm, 0, 100),
+    clarity: clamp(score.clarity, 0, 100),
+    initiative: clamp(score.initiative, 0, 100)
   };
 
-  const total = normalized.open * .24 + normalized.ready * .32 + normalized.chance * .28 + normalized.calm * .16;
-  const outcome = pickOutcome(total, normalized);
+  const total =
+    normalized.open * .18 +
+    normalized.ready * .24 +
+    normalized.chance * .20 +
+    normalized.calm * .14 +
+    normalized.clarity * .14 +
+    normalized.initiative * .10;
+  const profile = buildProfile(score, normalized);
+  const outcome = pickOutcome(total);
 
   document.querySelector("#resultTitle").textContent = outcome.title;
-  document.querySelector("#resultCopy").textContent = outcome.copy(score.style, score.wish, score.season);
+  document.querySelector("#resultCopy").textContent = outcome.copy(profile);
   setMeter("#barOpen", normalized.open);
   setMeter("#barReady", normalized.ready);
   setMeter("#barChance", normalized.chance);
   setMeter("#barCalm", normalized.calm);
+  setMeter("#barClarity", normalized.clarity);
+  setMeter("#barInitiative", normalized.initiative);
 
   quiz.hidden = true;
   result.hidden = false;
 }
 
-function pickOutcome(total, score) {
-  if (total >= 86) {
-    return {
-      title: "也许 1 到 3 个月内就会出现",
-      copy: (style, wish, season) => `你的状态非常在线：既愿意靠近，也有能力分辨对方是否真诚。接下来最可能发生的，不是突然天降奇迹，而是在熟人介绍、活动现场或一次自然聊天里，对某个人产生“可以继续”的感觉。请把“${style}”当作识别信号，${season}的你很适合大胆一点。`
-    };
-  }
-  if (total >= 74) {
-    return {
-      title: "很可能在 3 到 6 个月内遇见",
-      copy: (style, wish, season) => `你的关系准备度和机会感都很高，适合的人可能已经在某个半熟的圈子里。接下来请把“${style}”当作识别信号：谁能稳定地回应你，谁就值得多给一次了解机会。${season}的气质会让你更容易被温柔但明确的人吸引。`
-    };
-  }
-  if (total >= 60) {
-    return {
-      title: "大概率在 6 到 12 个月内出现",
-      copy: (style, wish) => `你不是缺少缘分，而是需要更稳定地出现在新场景里。你期待的“${wish}”并不遥远，只要每个月给自己安排一点新的社交入口，关系会从轻松聊天慢慢长出确定感。`
-    };
-  }
-  if (total >= 48) {
-    return {
-      title: "可能在 12 到 18 个月内靠近",
-      copy: (style, wish) => `你已经有想靠近关系的愿望，只是行动和内在准备还没有完全同步。未来一年最关键的不是频繁认识很多人，而是把“${wish}”说清楚，把不合适的人温柔筛掉。等你的节奏更稳定，缘分会更容易留下来。`
-    };
-  }
-  if (total >= 36) {
-    return {
-      title: "可能在 1 到 2 年内靠近",
-      copy: (style, wish) => `你对亲密关系有期待，但还在整理自己的节奏。现在最适合做的不是着急脱单，而是把边界、时间和标准变清楚。当你能自然表达“我想要${wish}”时，真正合适的人会更容易认出你。`
-    };
-  }
-  return {
-    title: "先把自己安顿好，缘分会晚一点",
-    copy: () => `你现在更需要恢复、沉淀或重新建立生活重心。灵魂伴侣不是来替你修补人生的人，而是你已经慢慢站稳之后，仍然愿意一起向前走的人。给自己一点时间，这不是落后，是蓄力。`
+function buildProfile(raw, score) {
+  const labels = {
+    open: "开放度",
+    ready: "准备度",
+    chance: "机会感",
+    calm: "稳定感",
+    clarity: "清晰度",
+    initiative: "主动性"
   };
+  const entries = Object.entries(score).sort((a, b) => b[1] - a[1]);
+  const strongest = labels[entries[0][0]];
+  const softest = labels[entries[entries.length - 1][0]];
+
+  return {
+    style: raw.style,
+    wish: raw.wish,
+    season: raw.season,
+    strongest,
+    softest
+  };
+}
+
+function pickOutcome(total) {
+  const outcomes = [
+    {
+      min: 92,
+      title: "几乎已经在相遇的路上",
+      copy: ({ style, wish, season, strongest, softest }) => `${season}的你现在非常适合进入关系，${strongest}是最明显的优势：你不是单纯期待爱情，而是已经具备把好感推进成真实相处的能力。接下来 1 个月内，缘分很可能出现在熟人介绍、线下活动或一次自然延伸的聊天里。请把“${style}”当作重要识别信号，如果对方能稳定回应你对“${wish}”的期待，就不要只停在观察阶段。${softest}仍然值得留意，它会提醒你在热度很高的时候，也要给自己一点判断空间。`
+    },
+    {
+      min: 86,
+      title: "也许 1 到 3 个月内就会出现",
+      copy: ({ style, wish, strongest, softest }) => `你的状态很在线，${strongest}正在帮你把缘分从偶然变成可推进的关系。未来 1 到 3 个月，最可能发生的不是突然天降奇迹，而是在一个你本来就会出现的场景里，对某个人产生“可以继续了解”的感觉。遇到让你感到“${wish}”的人时，别只把心动藏在心里，可以给出一点清楚但不压迫的回应。与此同时，${softest}会影响你推进关系的速度，所以不要用猜测代替沟通，也不要因为一时没有完美答案就立刻退回安全区。`
+    },
+    {
+      min: 80,
+      title: "大约 2 到 4 个月内会有明显信号",
+      copy: ({ style, wish, strongest, softest }) => `你已经很接近一段新关系的入口，${strongest}让你能看见机会，也能在合适的时候靠近。只是${softest}还需要多一点稳定，它可能会让你在暧昧、试探或选择面前变得犹豫。接下来 2 到 4 个月，请减少反复猜测，多看对方是否能用“${style}”回应你。只要你愿意把“${wish}”表达得更清楚，关系就会从模糊的好感，变成更具体的相处可能。`
+    },
+    {
+      min: 74,
+      title: "很可能在 3 到 6 个月内遇见",
+      copy: ({ style, wish, season, strongest, softest }) => `你的整体节奏不错，${strongest}说明你已经不是被动等待的状态。适合的人可能正在某个半熟的圈子里，比如朋友的朋友、长期活动、工作合作或共同兴趣场景。${season}的气质会让你更容易被温柔但明确的人吸引，尤其是能稳定给出“${style}”的人。未来 3 到 6 个月，关键不是认识越多人越好，而是看谁能让你在“${wish}”这件事上感觉踏实。${softest}偏弱时，记得给关系一点节奏，不要急着用单次互动决定全部答案。`
+    },
+    {
+      min: 68,
+      title: "大约 5 到 8 个月内更容易靠近",
+      copy: ({ style, wish, strongest, softest }) => `你的${strongest}是很好的加分项，说明你有能力感受到吸引，也能在关系里保留真实的自己。但${softest}会让推进速度慢一点，容易出现“有好感，但不知道下一步怎么走”的情况。未来 5 到 8 个月，最适合做的是让生活里多一点固定的新入口，比如稳定参加活动、接受靠谱介绍，或认真经营一个新的社交渠道。你不需要突然变得很主动，只需要把“我想要${wish}”说得更自然，并观察对方是否能用“${style}”回应你。`
+    },
+    {
+      min: 62,
+      title: "大概率在 6 到 10 个月内出现",
+      copy: ({ wish, style, strongest, softest }) => `你不是缺少缘分，而是需要更稳定地出现在新场景里。${strongest}代表你已经具备某种关系优势，但${softest}会让机会不容易连续发生，或者发生了也不一定被你接住。未来 6 到 10 个月，可以把目标放小一点：每个月给自己安排一点新的社交入口，每次遇到有好感的人，都多留意对方是否能通过“${style}”展现诚意。你期待的“${wish}”并不遥远，它更像是需要被日常节奏慢慢养出来。`
+    },
+    {
+      min: 56,
+      title: "可能在 9 到 12 个月内变清晰",
+      copy: ({ wish, style, strongest, softest }) => `你的心里有期待，也不是完全没有机会，${strongest}会在合适的时候帮你靠近别人。只是${softest}让你容易在关键时刻犹豫，可能会把心动拖成观望，或把不确定解读成不合适。接下来 9 到 12 个月，不必急着追求很多机会，先让自己的标准、边界和生活节奏更清楚。当你能自然表达“我想要${wish}”，也能识别对方是否真的给出“${style}”时，真正合适的人会更容易靠近你。`
+    },
+    {
+      min: 50,
+      title: "可能在 12 到 15 个月内靠近",
+      copy: ({ wish, style, strongest, softest }) => `你已经有想靠近关系的愿望，${strongest}说明你并不封闭，也不是对亲密关系失去期待。只是行动和内在准备还没有完全同步，${softest}会让你在选择面前更谨慎，甚至偶尔错过一些本可以继续了解的人。未来 12 到 15 个月，最关键的不是频繁认识很多人，而是把“${wish}”说清楚，把不合适的人温柔筛掉。等你能稳定判断什么样的“${style}”值得回应，缘分会更容易留下来。`
+    },
+    {
+      min: 44,
+      title: "可能在 15 到 18 个月内出现转机",
+      copy: ({ wish, style, strongest, softest }) => `你正在整理自己和关系的距离，${softest}是目前最需要照顾的地方。你不是不能遇见喜欢的人，而是遇见之后可能会因为不确定、压力或节奏不稳，难以让关系继续生长。${strongest}仍然是你的支点，可以从这里慢慢恢复信心。未来 15 到 18 个月，适合逐步恢复社交节奏，而不是逼自己立刻进入亲密关系。等你对“${wish}”的需求更笃定，也更能分辨真实的“${style}”，转机会明显很多。`
+    },
+    {
+      min: 38,
+      title: "可能在 18 到 24 个月内靠近",
+      copy: ({ wish, strongest, softest }) => `你对亲密关系有期待，但还在重建生活重心和安全感。${strongest}说明你身上仍然有能吸引他人的部分，只是${softest}让你暂时不太适合快速进入高强度关系。未来 18 到 24 个月，真正值得做的是把边界、时间、标准和情绪节奏变清楚。你不需要用脱单证明自己很好，当你能轻松说出“我想要${wish}”，也能平静接受别人是否匹配时，好关系会更自然地靠近。`
+    },
+    {
+      min: 32,
+      title: "缘分会晚一点，先照顾自己的节奏",
+      copy: ({ wish, strongest, softest }) => `你现在不是没有吸引力，${strongest}依然是你很珍贵的关系能力。只是${softest}正在提醒你：别急着把自己放进一段关系里，也别把某个人的出现当成改变生活状态的唯一答案。接下来更适合把注意力放回自己，先把生活、情绪和选择标准安顿好。等你重新感觉到稳定，再去靠近“${wish}”这样的关系，才不会把缘分变成新的消耗。`
+    },
+    {
+      min: 0,
+      title: "先把自己安顿好，关系会慢慢来",
+      copy: ({ wish }) => `你现在更需要恢复、沉淀或重新建立生活重心。亲密关系当然值得期待，但它不该成为修补疲惫、空缺或不安的唯一方式。比起立刻寻找某个确定的人，你更适合先把自己的节奏找回来：让生活更可控，让情绪更有出口，让标准更贴近真实的你。等你慢慢站稳，再遇见能一起走向“${wish}”的人，关系才会更像陪伴，而不是压力。给自己一点时间，这不是落后，是蓄力。`
+    }
+  ];
+
+  return outcomes.find((outcome) => total >= outcome.min);
 }
 
 function setMeter(selector, value) {

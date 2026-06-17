@@ -7,7 +7,8 @@
 - `index.html`：页面结构
 - `style.css`：视觉样式
 - `app.js`：题库、计分逻辑和交互
-- `assets/hero.png`：网站封面图
+- `assets/hero-1440.jpg` / `assets/hero-960.jpg`：网站封面图的轻量加载版本
+- `assets/hero.png`：原始封面图备份
 
 ## 本地打开
 
