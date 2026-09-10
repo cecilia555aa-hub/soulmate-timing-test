@@ -14,6 +14,18 @@
 
 直接双击 `index.html` 即可预览。
 
+也可以启动本地服务器：
+
+```bash
+python3 -m http.server 8080
+```
+
+修改 JavaScript 后可先做语法检查：
+
+```bash
+node --check app.js
+```
+
 ## GitHub Pages
 
 推送到 GitHub 后，在仓库的 `Settings` -> `Pages` 中选择：
@@ -23,3 +35,5 @@
 - Folder: /root
 
 保存后等待部署完成。
+
+项目约束和完整验收清单见 [`AGENTS.md`](./AGENTS.md)。
